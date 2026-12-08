@@ -1,0 +1,342 @@
+/*
+Theme Name: New Theme
+Author: TechInfo
+Author URI: https://example.bitbaritech.com
+Version: 1.0
+*/
+
+body {
+    font-family: "Helvetica", Sans-Serif;
+    font-size: 16px;
+    color: #545454;
+    background-color:lightgrey;
+    margin: auto;
+}
+
+p {
+    line-height: 1.7em;
+}
+
+div.container {
+    margin-left: 30px;
+}
+/*Header*/
+.site-header {
+    border-bottom: 3px solid black;
+    background-color: black;
+    color:white;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
+}
+/*Footer*/
+.site-footer {
+    border-top: 3px solid black;
+}
+
+.site-footer div{
+    background-color: white;
+    color: black;
+}
+
+.floatcontainer{
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    flex-direction: row; 
+}
+
+.copyright{
+    padding: 30px;
+    background-color: black;
+    font-size: 20px;
+    text-align: center;
+    color:white;
+}
+/*Menu*/
+div.custom-menu ul {
+    margin:20px 0px 20px 10px;
+    list-style-type: none;
+    list-style: none;
+    list-style-image: none;
+    text-align:left;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    color:white;   
+}
+div.custom-menu li {
+    padding: 10px 20px 10px 0px;
+    color:white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+} 
+
+div.custom-menu li:hover{
+    text-decoration: underline;
+}
+
+div.custom-menu a { 
+    color:white;
+}
+
+.custom-menu li {
+    position: relative;
+}
+
+/*Posts*/
+article.post{
+    text-align: justify;
+    border-bottom: 4px dashed #ecf0f1;
+}
+
+article.post:last-of-type {
+    border-bottom: none;
+}
+/*Sidebar*/
+.sidebar-column {
+    height:100%;
+    width: 30%;
+    background-color: black;
+    color:white;
+    float: right;
+    justify-content: space-between;
+}
+/*Main body*/
+.main-column {
+    width: 60%;
+    float: left;
+}
+.main-content {
+    overflow: auto;
+}
+/*Links*/
+a{
+    text-decoration: none;
+    color:#00b2ef;
+}
+/*Logo*/
+img,h1{
+    margin-left: 30px;
+}
+/*Search Button*/
+#searchsubmit {
+    background-color: #00a0d2;
+    color: white;
+    padding: 5px 8px;
+    font-size: 15px;
+    line-height: 1.3;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#s {
+    margin-top: 10px;
+    margin-left: 10px;
+    height: 18px;
+    padding: 5px 8px;
+    font-size: 15px;
+    line-height: 1.1;
+    border-radius: 6px;
+}
+/*For category-8*/
+article.post-category8:first-of-type {
+    border-top: 4px solid black;
+}
+
+article.post-category8{
+    text-align: justify;
+    border-bottom: 4px solid black;
+}
+
+article.post-category8:last-of-type {
+    border-bottom: none;
+}
+
+.sidebar-column-category8 {
+    height: 600px;
+    margin-top: 20px;
+    margin-right: 30px;
+    width: 30%;
+    background-color: white;
+    color:black;
+    float: right;
+}
+
+.sidebar-column-category8 a{
+    text-decoration: none;
+    color:black;
+}
+.main-column-category8 {
+    margin: 20px;
+    padding: 10px;
+    width: 60%;
+    float: left;
+    background-color: white;
+}
+.main-content-category8 {
+    overflow: auto;
+}
+
+.content{
+    display: grid;
+    grid-template-columns: 0.2fr 1fr;
+}
+
+.thumbnail{
+    margin-top: 22px;
+}
+
+/*Pagignation*/
+.navigation li a,
+.navigation li a:hover,
+.navigation li.active a,
+.navigation li.disabled {
+    color: #fff;
+    text-decoration:none;
+}
+  
+.navigation li {
+    display: inline;
+}
+  
+.navigation li a,
+.navigation li a:hover,
+.navigation li.active a,
+.navigation li.disabled {
+    background-color: #6FB7E9;
+    border-radius: 3px;
+    cursor: pointer;
+    padding: 12px;
+    padding: 0.75rem;
+}
+  
+.navigation li a:hover,
+.navigation li.active a {
+    background-color: #3C8DC5;
+}
+
+/*COuntdown Banner*/
+.main{
+  position:relative;
+  background:#ffb301;
+  padding:30px;
+  padding-bottom: 10px;
+  text-align:center;
+  font-family:inherit;
+  display: flex;
+  flex-direction: row;
+  border-bottom: 3px solid black;
+  color:white;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.main .head_text{
+  font-size:1.3rem;
+  font-weight:700;
+}
+
+.main .main_text_C{
+  font-size:1.3rem;
+  font-weight:700;
+}
+
+.main .timer_down{
+  font-size:20px;
+  text-align:center;
+  font-weight:400;
+}
+.main .timer_units{
+  display: inline-block;
+  color:white;
+  width:55px;
+  height:55px;
+  margin-top:-45px;
+  padding-top:4px;
+  background:red;
+  border-radius:10px;
+}
+.main .unit{
+  display:block;
+  font-size:16px;
+  color:white;
+  margin-top:-4px;
+  opacity:.8;
+  font-weight:500;
+}
+
+.main.ended .main_head_A, .main:not(.ended) .main_head_B, .main.ended .timer{
+  display:none;
+}
+
+.main .coupon_section{
+  background-color: red;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  margin-top:-8px;
+}
+
+.main .coupon{
+  font-size:1.3rem;
+  font-weight:500;
+  color:white;
+  padding: 5px;
+}
+/*Books*/
+.books{
+    display: inline-block;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    width: fit-content;
+    height: fit-content;
+  }
+  .book-image{
+    width: fit-content;
+    height: fit-content;
+  }    
+  .book-details{
+    padding: 10px;
+    background-color: black;
+    color:white;
+    justify-content: center;
+    margin-left: 30px;
+  }
+  /*Team members*/
+  .team{
+    display: inline-block;
+    text-align: center;
+    margin: 10px 10px 30px 10px;
+  }
+  .team_image{
+    padding:10px
+  }
+  .team_position{
+    margin-top: -50px;
+  }
+  .team_social{
+    margin-top: -18px;
+  }
+.fa {
+  padding: 10px;
+  font-size: 20px;
+  width: 15px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 50%;
+}
+.fa:hover {
+  opacity: 0.7;
+}
+.fa-facebook {
+  background: #3B5998;
+  color: white;
+}
+.fa-twitter {
+  background: #55ACEE;
+  color: white;
+}
