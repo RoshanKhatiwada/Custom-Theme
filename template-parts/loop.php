@@ -1,0 +1,1 @@
+<?php if ( have_posts() ) : ?><div class="story-grid"><?php while ( have_posts() ) : the_post(); get_template_part( 'template-parts/card' ); endwhile; ?></div><?php signal_pagination(); else : ?><div class="empty-state"><h2>Nothing here yet.</h2><p>Try another search or explore the latest articles.</p><?php get_search_form(); ?></div><?php endif; ?>

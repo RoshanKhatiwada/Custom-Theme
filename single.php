@@ -1,34 +1,5 @@
-<?php
-get_header(); 
-?>
-
-<div class="main-content"><!-- main-content -->
-    <div class="main-column"><!-- main-column -->
-	   <?php
-        while ( have_posts() ) : the_post();
-       ?>
-       <article class="post">
-            <h2><?php the_title() ?></h2>
-            <p>Published on <?php the_time('j F, Y'); ?> |<?php single_cat_title(' Category: '); ?> | by <a href="<?php echo get_author_posts_url( get_the_author_meta( 'ID' ), get_the_author_meta( 'user_nicename' ) ); ?>"><?php the_author(); ?></a> | <?php edit_post_link(); ?></p>
-          <div class="content">
-          <div class="thumbnail">
-            <?php the_post_thumbnail(); ?>
-          </div>
-          <div class="excerpt">
-            <?php the_content(); ?>
-          </div>
-        </div>
-        </article>
-    	<?php endwhile;?>
-    </div><!-- main-column -->
-        
-    <div class="sidebar-column"><!-- sidebar-column -->
-        <?php 
-            get_sidebar();
-        ?>  
-    </div><!-- sidebar-column -->
-</div><!-- main-content -->
-<?php pagignation(); ?>
-<?php
-get_footer();
-?>
+<?php get_header(); get_template_part( 'template-parts/layout-start' ); while ( have_posts() ) : the_post(); ?>
+<article <?php post_class( 'single-story' ); ?>><header class="page-heading"><a class="text-link" href="<?php echo esc_url( 'books' === get_post_type() ? get_post_type_archive_link( 'books' ) : home_url( '/' ) ); ?>">← Back to <?php echo 'books' === get_post_type() ? 'library' : 'home'; ?></a><span class="eyebrow"><?php echo 'books' === get_post_type() ? 'LIBRARY / BOOK' : 'THE EDIT / ARTICLE'; ?></span><h1><?php the_title(); ?></h1><?php signal_meta(); ?><p class="reading-time"><?php echo esc_html( signal_read_time() ); ?> min read <?php edit_post_link( 'Edit article', ' · ' ); ?></p></header>
+<?php if ( has_post_thumbnail() ) : ?><div class="single-cover"><?php the_post_thumbnail( 'large' ); ?></div><?php endif; ?>
+<?php if ( 'books' === get_post_type() ) { signal_book_facts(); } ?><div class="entry-content"><?php the_content(); wp_link_pages(); ?></div><?php the_tags( '<div class="tag-links">Tags: ', ' ', '</div>' ); ?></article>
+<?php the_post_navigation(); if ( comments_open() || get_comments_number() ) { comments_template(); } endwhile; get_template_part( 'template-parts/layout-end' ); get_footer(); ?>

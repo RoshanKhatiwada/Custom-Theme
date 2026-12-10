@@ -1,132 +1,41 @@
-<?php  
-function New_customize_register( $wp_customize ) {
-  //Changing colors (Color)
-  $colors = array();
-  $colors[] = array(
-    'slug'=>'content_text_color',
-    'default' => 'black',
-    'label' => __('Content Text Color')
-);
-  $colors[] = array(
-    'slug'=>'content_link_color',
-    'default' => '#00b2ef',
-    'label' => __('Content Link Color')
-);
-
-foreach( $colors as $color ) {
-  // SETTINGS
-  $wp_customize->add_setting(
-    $color['slug'], array(
-      'default' => $color['default'],
-      'type' => 'option',
-      'capability' =>
-      'edit_theme_options'
-    )
-  );
-  // CONTROLS
-  $wp_customize->add_control(
-    new WP_Customize_Color_Control(
-      $wp_customize,
-      $color['slug'],
-      array('label' => $color['label'],
-      'section' => 'colors',
-      'settings' => $color['slug'])
-    )
-  );
+<?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+function signal_yes_no( $value ) { return 'Yes' === $value ? 'Yes' : 'No'; }
+function signal_sidebar_choice( $value ) { return in_array( $value, [ 'left', 'right', 'none' ], true ) ? $value : 'right'; }
+function signal_date( $value ) {
+    $value = sanitize_text_field( $value );
+    if ( '' === $value ) { return ''; }
+    $date = DateTimeImmutable::createFromFormat( '!Y-m-d', $value, wp_timezone() );
+    return $date && $date->format( 'Y-m-d' ) === $value ? $value : '';
 }
-//Footer
-/*$wp_customize->add_setting('Footer',array());
-$wp_customize->add_control('Footer', array(
-  'label' =>__('Footer'),
-  'section' => 'footer',
-  'settings' => 'Footer',
-));
-$wp_customize-> add_section('footer', array(
-  'title' => __('Footer'),
-));
-//Sidebar Position (Layout)
-$wp_customize->add_setting('sidebar_position', array());
-$wp_customize->add_control('sidebar_position', array(
-  'label'      => __('Sidebar position'),
-  'section'    => 'layout',
-  'settings'   => 'sidebar_position',
-  'type'       => 'radio',
-  'choices'    => array(
-    'left'   => 'left',
-    'right'  => 'right',
-  ),
-));
-
-$wp_customize->add_section('layout' , array(
-    'title' => __('Layout'),
-));*/
-//Banner
-$wp_customize-> add_section('banner_section',array(
-  'title'=> 'Banner'
-));
-//Control and settings for radio button
-$wp_customize-> add_setting('button_for_banner',array());
-$wp_customize-> add_control(new WP_Customize_Control($wp_customize,'button_for_banner',array(
-  'label'=> 'Add Countdown Banner',
-  'section'=> 'banner_section',
-  'settings'=> 'button_for_banner',
-  'type'=> 'radio',
-  'choices'=> array(
-    'Yes'=>'Yes',
-    'No'=> 'No',
-  ),
-)));
-//Control and setting for first text of banner
-$wp_customize->add_setting('banner_section_1',array(
-  'default'=> 'Special Limited Time Offer !!'
-));
-
-$wp_customize->add_control(new WP_Customize_Control($wp_customize,'banner_section_1_control', array(
-    'label'=>'First Text',
-    'section'=> 'banner_section',
-    'settings'=> 'banner_section_1'  
-)));
-//Control and setting for date in banner
-$wp_customize->add_setting('banner_date',array(
-  'default'=> 'January 1 2023'
-));
-
-$wp_customize->add_control(new WP_Customize_Control($wp_customize,'banner_date_control', array(
-    'label'=>'Date',
-    'section'=> 'banner_section',
-    'settings'=> 'banner_date',
-    'type'=>'date'  
-)));
-//Control and setting for seoncd text of banner
-$wp_customize->add_setting('banner_section_2',array(
-  'default'=> 'Get up to 20% discount on our Annual Plan.'
-));
-
-$wp_customize->add_control(new WP_Customize_Control($wp_customize,'banner_section_2_control', array(
-    'label'=>'Second Text',
-    'section'=> 'banner_section',
-    'settings'=> 'banner_section_2'  
-)));
-//Control and setting for coupon
-$wp_customize->add_setting('banner_section_3',array(
-  'default'=> 'Coupon Code:'
-));
-
-$wp_customize->add_control(new WP_Customize_Control($wp_customize,'banner_section_3_control', array(
-    'label'=>'Coupon Text',
-    'section'=> 'banner_section',
-    'settings'=> 'banner_section_3'  
-)));
-//Control and setting for coupon code
-$wp_customize->add_setting('banner_section_4',array(
-  'default'=> 'MTSALE22'
-));
-
-$wp_customize->add_control(new WP_Customize_Control($wp_customize,'banner_section_4_control', array(
-    'label'=>'Coupon Code',
-    'section'=> 'banner_section',
-    'settings'=> 'banner_section_4'  
-)));
+function signal_banner_timestamp() {
+    $value = get_theme_mod( 'banner_date', '' );
+    if ( ! $value ) { return 0; }
+    // Accept the old theme's textual dates as well as new ISO dates.
+    try { $date = new DateTimeImmutable( $value, wp_timezone() ); return $date->setTime( 23, 59, 59 )->getTimestamp(); } catch ( Exception $e ) { return 0; }
 }
-add_action( 'customize_register', 'New_customize_register' );
-?>
+add_action( 'customize_register', function ( $c ) {
+    foreach ( [ 'content_text_color' => [ 'Content text', '#17243a' ], 'content_link_color' => [ 'Link / accent', '#1647d8' ] ] as $key => $v ) {
+        $c->add_setting( $key, [ 'default' => $v[1], 'type' => 'option', 'sanitize_callback' => 'sanitize_hex_color' ] );
+        $c->add_control( new WP_Customize_Color_Control( $c, $key, [ 'label' => $v[0], 'section' => 'colors' ] ) );
+    }
+    $c->add_section( 'signal_layout', [ 'title' => 'Editorial layout' ] );
+    $c->add_setting( 'sidebar_position', [ 'default' => 'right', 'sanitize_callback' => 'signal_sidebar_choice' ] );
+    $c->add_control( 'sidebar_position', [ 'section' => 'signal_layout', 'label' => 'Sidebar position', 'type' => 'select', 'choices' => [ 'right' => 'Right', 'left' => 'Left', 'none' => 'Hidden' ] ] );
+    $c->add_setting( 'signal_legacy_ids', [ 'default' => false, 'sanitize_callback' => function ( $v ) { return (bool) $v; } ] );
+    $c->add_control( 'signal_legacy_ids', [ 'section' => 'signal_layout', 'label' => 'Use legacy page and category IDs', 'description' => 'Enable only when updating the original site with page IDs 155/158 and category IDs 5/8.', 'type' => 'checkbox' ] );
+    $c->add_section( 'signal_home', [ 'title' => 'Homepage introduction' ] );
+    foreach ( [ 'signal_hero_title' => [ 'Headline', 'Ideas for a smarter digital world.' ], 'signal_hero_text' => [ 'Introduction', 'Explore practical tutorials, thoughtful articles and books for curious minds.' ] ] as $key => $v ) {
+        $c->add_setting( $key, [ 'default' => $v[1], 'sanitize_callback' => 'sanitize_text_field' ] );
+        $c->add_control( $key, [ 'label' => $v[0], 'section' => 'signal_home', 'type' => 'text' ] );
+    }
+    $c->add_section( 'banner_section', [ 'title' => 'Countdown banner' ] );
+    $c->add_setting( 'button_for_banner', [ 'default' => 'No', 'sanitize_callback' => 'signal_yes_no' ] );
+    $c->add_control( 'button_for_banner', [ 'label' => 'Show countdown banner', 'section' => 'banner_section', 'type' => 'radio', 'choices' => [ 'Yes' => 'Yes', 'No' => 'No' ] ] );
+    $c->add_setting( 'banner_date', [ 'default' => '', 'sanitize_callback' => 'signal_date' ] );
+    $c->add_control( 'banner_date', [ 'section' => 'banner_section', 'label' => 'Offer end date', 'description' => 'Ends at 23:59:59 in the WordPress site time zone.', 'type' => 'date' ] );
+    foreach ( [ 'banner_section_1' => [ 'Headline', 'Limited time offer' ], 'banner_section_2' => [ 'Offer details', 'Explore our latest resources.' ], 'banner_section_3' => [ 'Coupon label', 'Coupon code' ], 'banner_section_4' => [ 'Coupon code', '' ] ] as $key => $v ) {
+        $c->add_setting( $key, [ 'default' => $v[1], 'sanitize_callback' => 'sanitize_text_field' ] );
+        $c->add_control( $key, [ 'section' => 'banner_section', 'label' => $v[0], 'type' => 'text' ] );
+    }
+} );
